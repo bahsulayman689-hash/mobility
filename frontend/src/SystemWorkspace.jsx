@@ -18,6 +18,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { CircleMarker, MapContainer, Popup, TileLayer, useMapEvents } from 'react-leaflet'
+import { QRCodeSVG } from 'qrcode.react'
 import { apiRequest } from './api'
 import './SystemWorkspace.css'
 
@@ -792,9 +793,25 @@ function RideRequestForm({ requests, availability, paymentConfig, fareEstimate, 
                   <div className="payment-status-heading"><strong>D {checkout?.amount || paymentResult?.amount || fareEstimate?.result?.total_estimate_gmd || '—'}</strong><span>{checkout?.currency || 'GMD'}</span></div>
                   <p>Open the trusted Wave checkout below, complete payment in the central merchant wallet, then check the backend-confirmed status.</p>
                   {checkout?.wave_launch_url && (
-                    <a className="payment-launch-link" href={checkout.wave_launch_url} target="_blank" rel="noopener noreferrer">
-                      Open Wave checkout <ExternalLink size={15} />
-                    </a>
+                    <div className="wave-checkout-qr">
+                      <div className="wave-qr-frame">
+                        <QRCodeSVG
+                          value={checkout.wave_launch_url}
+                          size={200}
+                          level="M"
+                          marginSize={4}
+                          fgColor="#102c3b"
+                          bgColor="#ffffff"
+                          title="QR code for this pending Wave checkout"
+                        />
+                      </div>
+                      <div className="wave-qr-actions">
+                        <p className="wave-qr-instruction">Scan with your phone to open this pending checkout.</p>
+                        <a className="payment-launch-link" href={checkout.wave_launch_url} target="_blank" rel="noopener noreferrer">
+                          Open Wave checkout <ExternalLink size={15} />
+                        </a>
+                      </div>
+                    </div>
                   )}
                   <button className="secondary-button" type="button" onClick={() => checkPayment(checkout?.payment_id)} disabled={!checkout?.payment_id || polling}>
                     {polling ? 'Checking payment…' : 'Check payment'}

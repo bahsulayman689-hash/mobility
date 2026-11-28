@@ -1137,6 +1137,43 @@
   margin: 9px 0;
 }
 
+.wave-checkout-qr {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0 10px;
+}
+
+.wave-qr-frame {
+  display: grid;
+  width: 208px;
+  max-width: 208px;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #d6d7c9;
+  background: #fff;
+}
+
+.wave-qr-frame svg {
+  display: block;
+  width: calc(100% - 8px);
+  height: auto;
+}
+
+.wave-qr-actions {
+  min-width: 0;
+}
+
+.wave-qr-instruction {
+  max-width: 230px;
+  margin: 0 0 2px;
+  color: #102c3b !important;
+  font-size: 11px !important;
+  font-weight: 800;
+}
+
 .confirmed-reset-button {
   display: inline-flex;
   margin-top: 10px;
@@ -1145,6 +1182,16 @@
 .payment-caveat,
 .payment-confirmation {
   margin-top: 7px;
+}
+
+@media (max-width: 700px) {
+  .wave-checkout-qr {
+    grid-template-columns: 1fr;
+  }
+
+  .wave-qr-frame {
+    width: min(208px, 100%);
+  }
 }
 
 .ride-record {

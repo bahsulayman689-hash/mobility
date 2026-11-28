@@ -45,6 +45,8 @@ Passenger checkout is disabled by default. Keep `SAFEMOVE_WAVE_MODE` unset (or s
 
 The backend can create a Wave checkout only when `SAFEMOVE_WAVE_MODE=live`, a server-side `SAFEMOVE_WAVE_API_KEY` is present, and both `SAFEMOVE_WAVE_SUCCESS_URL` and `SAFEMOVE_WAVE_ERROR_URL` are HTTPS URLs. Never put the API key in frontend code or commit it to the repository. The backend verifies the checkout directly with Wave, including its client reference, amount, currency, and completed/succeeded status, before saving a ride interest; a return-page redirect is not proof of payment.
 
+For a pending checkout, the passenger panel displays a QR generated in the browser from the exact Wave launch URL, with a direct checkout link as a fallback.
+
 Do not enable live mode in this local-first development build. Before any real charges, confirm GMD support for the merchant account with Wave and complete the security, privacy, deployment, and operational work described below.
 
 ## Data and deployment limits
